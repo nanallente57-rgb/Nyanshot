@@ -16,7 +16,7 @@ import SwiftUI
     func applicationDidFinishLaunching(_ n: Notification) {
         Prefs.setup(); Item.tidy(); Hotkeys.shared.fire = { [weak self] in self?.take($0) }; Hotkeys.shared.reload()
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength); item.autosaveName = "Nyanshot"
-        item.button?.target = self; item.button?.action = #selector(tapped); item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown]); item.button?.imagePosition = .imageLeading
+        item.button?.target = self; item.button?.action = #selector(tapped); item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp]); item.button?.imagePosition = .imageLeading
         item.button?.font = .monospacedDigitSystemFont(ofSize: 12, weight: .medium); menu.delegate = self; menu.autoenablesItems = false; face()
         Recorder.shared.changed = { [weak self] in self?.face() }
         Picker.shared.onArea = { [weak self] in self?.area($0, $1, $2, $3) }; Picker.shared.onWindow = { [weak self] in self?.window($0, $1) }
@@ -52,10 +52,13 @@ import SwiftUI
 
     func face() {
         let r = Recorder.shared; item.button?.image = CatIcon.menu(r.running ? (r.paused ? .paused : .recording) : .usual, colour: Prefs.on("color")); item.button?.title = r.running ? " " + r.clock : ""
+        if !popped { item.menu = r.running ? nil : menu }
     }
+    /// 只有錄影時會走到這裡：點貓就是停，按右鍵才開選單。平常選單交給系統；要等放開才動作，不然放開的那一下會被選單收走，之後就一直卡在等放開
+    private var popped = false
     @objc private func tapped() {
-        if Recorder.shared.running, NSApp.currentEvent?.type != .rightMouseDown { Recorder.shared.stop(); return }   // 錄影時點貓就是停
-        item.menu = menu; item.button?.performClick(nil); item.menu = nil
+        if NSApp.currentEvent?.type != .rightMouseUp { Recorder.shared.stop(); return }
+        popped = true; item.menu = menu; item.button?.performClick(nil); popped = false; face()
     }
     func menuNeedsUpdate(_ m: NSMenu) {
         guard m === menu else { return }; m.removeAllItems()

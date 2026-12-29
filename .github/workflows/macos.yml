@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tests: ['real auto', 'allow area,options', 'misc,lost edit,tidy', 'tap,ratio paws,pins', 'scroll,record more,bars']
+        tests: ['real auto', 'menu allow area,options', 'misc,lost edit,tidy', 'tap,ratio paws,pins', 'scroll,record more,bars']
     runs-on: macos-26
     timeout-minutes: 15
     steps:

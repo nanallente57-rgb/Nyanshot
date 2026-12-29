@@ -43,10 +43,27 @@ import SwiftUI
         DispatchQueue.main.asyncAfter(deadline: .now() + 90) { say("timeout"); exit(3) }
         Task {
             for x in t.split(separator: ",") {
-                switch x { case "area": await area(); case "bars": await bars(); case "edit": await edit(); case "scroll": await scroll(); case "auto": await auto(); case "allow": await allow(); case "real": await real(); case "record": await record(); case "misc": await misc(); case "options": await options(); case "ratio": await ratio(); case "click": await click(); case "cat": await cat(); case "cold": await cold(); case "lost": await lost(); case "pins": await pins(); case "pinui": await pinui(); case "paws": await paws(); case "tap": await tap(); case "tidy": await tidy(); case "again": await again(); case "asks": await asks(); case "pictures": await Pictures.all(); case "looks": await looks(); case "words": await wordsOnScreen(); case "more": await more(); case "menu": let win = stage(); await nap(0.4); App.shared.popMenu(NSPoint(x: 560, y: 880)); win.window?.close(); default: say("? \(x)") }
+                switch x { case "menu": await menu(); case "area": await area(); case "bars": await bars(); case "edit": await edit(); case "scroll": await scroll(); case "auto": await auto(); case "allow": await allow(); case "real": await real(); case "record": await record(); case "misc": await misc(); case "options": await options(); case "ratio": await ratio(); case "click": await click(); case "cat": await cat(); case "cold": await cold(); case "lost": await lost(); case "pins": await pins(); case "pinui": await pinui(); case "paws": await paws(); case "tap": await tap(); case "tidy": await tidy(); case "again": await again(); case "asks": await asks(); case "pictures": await Pictures.all(); case "looks": await looks(); case "words": await wordsOnScreen(); case "more": await more(); case "menu": let win = stage(); await nap(0.4); App.shared.popMenu(NSPoint(x: 560, y: 880)); win.window?.close(); default: say("? \(x)") }
             }
             say("done"); exit(0)
         }
+    }
+
+    /// 像真的一樣按選單列的貓：按下、放開（放開的時候選單開著，會被選單收走）、關掉選單。之後 App 不能還卡在等放開
+    static func press(_ right: Bool) async -> (opened: Bool, stuck: Bool) {
+        let b = App.shared.cat, w = b.window!, p = b.convert(NSPoint(x: b.bounds.midX, y: b.bounds.midY), to: nil); var opened = false
+        func ev(_ t: NSEvent.EventType) -> NSEvent { NSEvent.mouseEvent(with: t, location: p, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)! }
+        let o = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: App.shared.menuForTest, queue: nil) { _ in opened = true }
+        NSApp.postEvent(ev(right ? .rightMouseDown : .leftMouseDown), atStart: false); await nap(0.4)
+        if !opened { NSApp.postEvent(ev(right ? .rightMouseUp : .leftMouseUp), atStart: false); await nap(0.4); if opened { App.shared.menuForTest.cancelTrackingWithoutAnimation(); await nap(0.5) } }
+        else { NSApp.postEvent(ev(right ? .rightMouseUp : .leftMouseUp), atStart: false); await nap(0.3); App.shared.menuForTest.cancelTrackingWithoutAnimation(); await nap(0.5) }
+        let stuck = RunLoop.main.currentMode == .eventTracking; NotificationCenter.default.removeObserver(o)
+        if stuck { NSApp.postEvent(ev(right ? .rightMouseUp : .leftMouseUp), atStart: false); await nap(0.3) }
+        return (opened, stuck)
+    }
+    static func menu() async {
+        await nap(0.5)
+        for (n, r) in [("right", true), ("left", false), ("right again", true)] { let x = await press(r); say("\(n) click on the menu bar cat: opened \(x.opened) (want true), stuck \(x.stuck) (want false)") }
     }
 
     static func area() async {
@@ -195,7 +212,8 @@ import SwiftUI
             let f = win.convertToScreen(s.frame), r = CGRect(x: f.minX, y: NSScreen.main!.frame.maxY - f.maxY, width: f.width, height: f.height); v.choose(r); Picker.shared.picked(r, on: NSScreen.main!, view: v)
             for _ in 0..<40 where !Recorder.shared.running { await nap(0.05) }; let t = Date(); var y: CGFloat = 0, held = 0.0
             for i in 0..<90 { y += 4; s.contentView.scroll(to: NSPoint(x: 0, y: y)); await nap(0.016); if i == 40, !gif { await snap("record-live"); let h = Date(); Recorder.shared.toggle(); await nap(1.5); Recorder.shared.toggle(); held = Date().timeIntervalSince(h) } }
-            await nap(0.8); let want = Date().timeIntervalSince(t) - held; Recorder.shared.stop(); for _ in 0..<80 where Shelf.shared.cards.last?.item.kind != (gif ? .gif : .video) { await nap(0.1) }; await nap(gif ? 0.8 : 0.4)
+            if !gif { let x = await press(true); say("right click while recording: opened \(x.opened) (want true), stuck \(x.stuck) (want false), still recording \(Recorder.shared.running) (want true)") }
+            await nap(0.8); let want = Date().timeIntervalSince(t) - held; if gif { Recorder.shared.stop() } else { let x = await press(false); say("left click while recording: opened \(x.opened) (want false), stuck \(x.stuck) (want false), still recording \(Recorder.shared.running) (want false)") }; for _ in 0..<80 where Shelf.shared.cards.last?.item.kind != (gif ? .gif : .video) { await nap(0.1) }; await nap(gif ? 0.8 : 0.4)
             guard let c = Shelf.shared.cards.last?.item else { say("no recording"); return }; let n = (try? FileManager.default.attributesOfItem(atPath: c.file.path)[.size] as? Int) ?? 0
             say("\(gif ? "gif" : "mp4") \(String(format: "%.2f", c.seconds)) s want \(String(format: "%.2f", want)) size \(n / 1024) KB"); try? FileManager.default.removeItem(at: out.appending(path: gif ? "rec.gif" : "rec.mp4")); try? FileManager.default.copyItem(at: c.file, to: out.appending(path: gif ? "rec.gif" : "rec.mp4")); await snap("record-card-\(gif)", CGRect(x: 0, y: 600, width: 420, height: 382))
             if !gif { do { let u = try await Movie.cut(c.file, CMTimeRange(start: CMTime(seconds: 0.5, preferredTimescale: 600), end: CMTime(seconds: 1.5, preferredTimescale: 600))); say("cut \(try await AVURLAsset(url: u).load(.duration).seconds)") } catch { say("cut failed \(error)") }
