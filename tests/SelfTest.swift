@@ -184,6 +184,8 @@ import SwiftUI
             if k == .one { there = true } else { yes = true }; await nap(0.8); say("added: step \(AccessWindow.stepForTest) (want 2)"); AccessWindow.pressForTest(k); await nap(0.5); say("starts over: page \(page()) (want false), veil \(veilAlpha()) (want 1)"); Picker.shared.cancel(); win.close(); await nap(0.2)
             App.shared.take(.area); await nap(0.3); say("plain shot afterwards: veil \(veilAlpha()) (want 1)"); Picker.shared.cancel(); await nap(0.2)
         }
+        // 舊系統：只有「允許所有 App」一條路，不會請系統問
+        Access.old = true; yes = false; there = false; let n = asked; _ = await framed(30); go(); await nap(0.4); say("older macOS: page \(page()) (want true), asked \(asked - n) (want 0), page name \(Access.page)"); await snap("allow-old"); AccessWindow.pressForTest(.all); await nap(0.5); await snap("allow-old-steps"); yes = true; await nap(0.8); say("switched on: step \(AccessWindow.stepForTest) (want 2)"); AccessWindow.pressForTest(.all); await nap(0.5); say("starts over: veil \(veilAlpha()) (want 1)"); Picker.shared.cancel(); win.close(); Access.old = false
         Scroller.post = nil; Scroller.mouse = nil; Access.fake = nil; CGWarpMouseCursorPosition(CGPoint(x: was.x, y: NSScreen.screens[0].frame.maxY - was.y))
     }
     static func record() async {
