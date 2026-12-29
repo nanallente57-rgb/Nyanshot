@@ -116,7 +116,7 @@ import SwiftUI
                 switch m.step {
                 case 0:
                     Text(T("ax.title")).font(.title2.bold())
-                    Text(T("ax.say")).multilineTextAlignment(.center).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(Access.each ? T("ax.say") : String(T("ax.say").prefix { $0 != "\n" })).multilineTextAlignment(.center).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     VStack(spacing: 8) {
                         if Access.each, let t = m.t, t.id != nil { choice(T("ax.one"), T("ax.oneSay", t.name)) { m.pick(.one) } }
                         choice(T("ax.all"), T("ax.allSay")) { m.pick(.all) }
