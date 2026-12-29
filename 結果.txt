@@ -1,0 +1,146 @@
+Microsoft Windows Server 2022 Datacenter 10.0.20348，.NET Framework 4.8.09221，en-US
+✓ 編譯
+✓ 文字表
+   ✓ 照系統語言猜得對
+   ✓ 設定存得住
+   ✓ 恢復預設
+   ✓ 記得上次的區域
+   ✓ 超出螢幕的部分切掉
+   ✓ 快速鍵的寫法
+   ✓ 改快速鍵
+   ✓ 同一組給了別人，原來的就清掉
+   ✗ png 存得進、讀得回
+   ✓ png 儲存，同名的不蓋掉
+   ✓ png 記得螢幕的縮放比例
+   ✓ jpg 存得進、讀得回
+   ✓ jpg 儲存，同名的不蓋掉
+   ✓ jpg 記得螢幕的縮放比例
+   ✓ 視窗加影子：外面透明、裡面完整
+   ✓ 拷貝圖
+   ✗ 貼回來一樣，透明的也在　#00000000
+   ✓ 別的程式也讀得到一般的圖
+   ✓ 拷貝檔案
+   ✓ 收起來再找回來
+   ✓ 標了機密的不碰
+   ✓ 方框畫在對的地方
+   ✓ 實心、裁切
+   ✓ 馬賽克：條紋看不出來，旁邊沒動
+   ✓ 馬賽克每次畫都一樣
+   ✓ 螢光筆：黑的還是黑，白的變黃
+   ✓ 很長的圖，接縫和底下都對
+   ✓ 箭頭點得到，旁邊點不到
+   ✓ 文字有大小
+   ✓ 放超過一天的清掉，不是自己的不動
+   ✓ 工作列圖示
+   ✗ 有 2 項沒過，過了 29 項
+✗ 測試 logic　上面有沒過的，或沒有結果
+   ✓ 固定的上 0、左 0、下 0：長度
+   ✓ 固定的上 0、左 0、下 0：內容
+      一張 3 毫秒
+   ✓ 有小預覽
+   ✓ 固定的上 60、左 0、下 0：長度
+   ✓ 固定的上 60、左 0、下 0：內容
+      一張 2 毫秒
+   ✓ 有小預覽
+   ✓ 固定的上 60、左 150、下 40：長度
+   ✓ 固定的上 60、左 150、下 40：內容
+      一張 3 毫秒
+   ✓ 有小預覽
+   ✓ 固定的上 0、左 0、下 50，還有一塊一直在動：長度
+   ✓ 固定的上 0、左 0、下 50，還有一塊一直在動：內容
+      一張 3 毫秒
+   ✓ 有小預覽
+   ✓ 固定的上 0、左 600、下 0：長度
+   ✓ 固定的上 0、左 600、下 0：內容
+      一張 3 毫秒
+   ✓ 有小預覽
+   ✓ 捲太快說得出來，捲回去接得上
+   ✓ 只有一塊在動，不算捲
+   ✓ 空白很多的頁面
+   ✓ 有長度上限
+   通過 19 項
+✓ 測試 stitch
+   ✓ 顏色轉過去再轉回來
+   ✓ 寫成 mp4，長度對
+      71 KB
+✗ 測試 movie　上面有沒過的，或沒有結果
+   ✓ 設定和選單
+   ✓ 框選都關掉了
+   ✓ 縮圖靠左下
+   ✓ 縮圖都收起來了
+   ✓ 找得回來
+   通過 5 項
+✓ 測試 show
+   ✓ 標註視窗在最前面
+   ✓ 拖出一個方框
+   ✗ 拿著方框工具也能移動它　160,100,140,100
+   ✗ 拉右下角改大小　160,100,140,100
+   ✗ 箭頭、筆、馬賽克、編號　box box arrow mosaic marker number number
+   ✗ 打字：字母不會變成換工具　 text
+   ✗ 點兩下再改　
+   ✓ 復原
+   ✗ 重做
+   ✗ 刪掉選到的　7
+   ✗ 裁切
+   ✗ 裁掉左上角
+   ✗ Ctrl+C 拷貝並關掉　900
+   ✗ 再打開還能改
+   ✓ 放大
+   ✓ 關掉就回到角落的縮圖
+   ✓ 點縮圖空白處開啟標註
+   ✓ 縮圖的拷貝按鈕
+   ✗ 有 11 項沒過，過了 7 項
+✗ 測試 hands　上面有沒過的，或沒有結果
+✗ hands2 有跑完　兩分半還沒結束
+   ✗ 釘圖拖得動　445,281,310,238 → 520,326,310,238
+   ✓ 拉角放大，左上角不動
+   ✓ 拉左邊縮小，右邊不動
+   ✓ 滾輪放大，以滑鼠為中心
+✗ 測試 hands2　上面有沒過的，或沒有結果
+✓ 打得開，也有設定檔
+   記憶體 41 MB，檔案 462 KB
+   閒著 8 秒用掉 0 毫秒的處理器
+✓ Ctrl+Alt+A 拖一塊就截好
+✓ 左下角有縮圖
+✓ 從縮圖上面開始框也可以
+   縮圖那塊有 0 點像貓的紙
+✓ Ctrl+Alt+P 把剪貼簿釘在畫面上
+✓ Esc 關掉
+✓ 框一塊錄影，停下來有檔案
+   視窗 448,856,495,68,Nyanshot
+   視窗 0,0,1920,1080,Nyanshot
+   視窗 0,0,1920,1080,Nyanshot
+   視窗 2,841,248,197,Nyanshot
+✓ 長截圖的控制列有出來
+✓ 網頁自動捲到底，接成一張
+   930x6603
+✓ 夠長
+✓ 再打開一次，不會變兩個，會開設定
+✓ 從頭到尾沒有掉
+   記憶體 138 MB
+✗ Windows 沒有記到錯誤　Faulting application name: NyanshotTest.exe, version: 1.7.0.0, time stamp: 0x958097ce
+Faulting module name: VCRUNTIME140_CLR0400.dll, version: 14.29.30154.0, time stamp: 0x65b2ab22
+Exception code: 0xc0000005
+Fault offset: 0x0000000000001407
+Faulting process id: 0xbf4
+Faulting application start time: 0x01dd97a7c84d8adc
+Faulting application path: D:\a\Nyanshot\Nyanshot\windows\build\NyanshotTest.exe
+Faulting module path: C:\Windows\SYSTEM32\VCRUNTIME140_CLR0400.dll
+Report Id: 3734b83f-2fa4-46b6-9d81-3611f31d3273
+Faulting package full name: 
+Faulting package-relative application ID: 
+✗ Windows 沒有記到錯誤　Application: NyanshotTest.exe
+Framework Version: v4.0.30319
+Description: The process was terminated due to an unhandled exception.
+Exception Info: System.AccessViolationException
+   at System.StubHelpers.MngdSafeArrayMarshaler.ConvertContentsToManaged(IntPtr, System.Object ByRef, IntPtr)
+   at MF+Attributes.GetBlob(System.Guid ByRef, Byte[], Int32, IntPtr)
+   at MF+Reel.Shape_()
+   at MF+Reel.Next(Int32, Int64 ByRef)
+   at Movie.Stills(System.String, System.Collections.Generic.IEnumerable`1<Double>, Int32)
+   at SelfTest.Movies()
+   at SelfTest.Run(System.String[])
+   at Entry.Main(System.String[])
+
+
+有 7 項沒過
