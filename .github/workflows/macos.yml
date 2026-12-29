@@ -1,0 +1,32 @@
+name: macOS
+# 在 GitHub 的 Mac 上編譯、測試，包括真的自動捲一次。測試會互相拍到，所以分給幾台各跑各的
+on:
+  push:
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+permissions:
+  contents: write      # 把結果和截圖放到 refs/ci/…（不是分支，頁面上看不到），用 git 就能拿
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        tests: ['real auto', 'allow area,options', 'misc,lost edit,tidy', 'tap,ratio paws,pins', 'scroll,record more,bars']
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        run: zsh build.sh && SELFTEST=1 zsh build.sh
+      - name: Test
+        run: zsh tests/ci.sh "$RUNNER_TEMP/out" ${{ matrix.tests }}
+      - name: Keep the results
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
+          git init -q && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/ci/${{ strategy.job-index }}

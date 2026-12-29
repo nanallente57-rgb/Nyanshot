@@ -1,0 +1,7 @@
+.DS_Store
+.signing
+build*.noindex/
+icon/候選/
+
+# 下載檔
+/發布檔/
