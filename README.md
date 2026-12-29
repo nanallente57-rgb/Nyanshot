@@ -68,12 +68,12 @@ Frame the part that scrolls, then scroll down. If you go too fast the pieces can
 
 Auto-Scroll can scroll to the end for you. It scrolls while the pointer is inside the frame, pauses when you move it out, and stops when you press Esc. What it has captured so far is kept.
 
-Auto-Scroll controls another app, so it needs your permission in System Settings. On macOS 27.3 or later there are two ways to give it:
+Auto-Scroll controls another app, so it needs your permission in System Settings. The first time you click it, it shows you how:
 
-- **Only apps you choose.** Add Safari, for example, and Nyanshot can't control anything else.
 - **All apps.** You set it up once, but this lets Nyanshot control your whole Mac.
+- **Only apps you choose.** Add Safari, for example, and Nyanshot can't control anything else. You'll see this option if your version of macOS supports it.
 
-Earlier versions of macOS only have the second. If you scroll yourself, it needs neither.
+If you scroll yourself, it needs neither.
 
 ### Recording
 
@@ -95,7 +95,7 @@ macOS only asks about the microphone if you turn it on for a recording. Permissi
 
 ## Not fully tested
 
-I only have one display, so multiple displays are untested. So are Auto-Scroll with only the apps you choose, and macOS versions before 27.3. Please open an [issue](../../issues) if something breaks.
+I only have one display, so multiple displays are untested. So is Auto-Scroll with only the apps you choose. I use macOS 27 and have not tried it on macOS 26 yet. Please open an [issue](../../issues) if something breaks.
 
 ## Building
 

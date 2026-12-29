@@ -2,6 +2,7 @@ name: macOS
 # 在 GitHub 的 Mac 上編譯、測試，包括真的自動捲一次。測試會互相拍到，所以分給幾台各跑各的
 on:
   push:
+    branches: [main]
     paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
 permissions:
@@ -14,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tests: ['real auto', 'menu allow area,options', 'misc,lost edit,tidy', 'tap,ratio paws,pins', 'scroll,record more,bars']
+        tests: ['real auto', 'press allow area,options', 'misc,lost edit,tidy', 'tap,ratio paws,pins', 'scroll,record more,bars']
     runs-on: macos-26
     timeout-minutes: 15
     steps:

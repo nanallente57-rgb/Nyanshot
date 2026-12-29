@@ -28,7 +28,13 @@ SELFTEST=1 zsh build.sh
 NYANSHOT_TEST=area,options,misc ./build.test.noindex/Nyanshot.app/Contents/MacOS/Nyanshot
 ```
 
-The groups are `area`, `bars`, `edit`, `scroll`, `auto`, `allow`, `record`, `misc`, `more`, `options`, `ratio`, `lost`, `pins`, `pinui`, `paws`, `tap`, `tidy`, `asks`, `again`, `click`, `cat`, `menu`, `cold`, `looks` and `words`. `options` needs `area` before it. `looks` draws the settings and the bars in all four languages without showing them; `words` changes the language while windows are open. The release build contains none of this.
+The groups are `area`, `bars`, `edit`, `scroll`, `auto`, `real`, `allow`, `record`, `misc`, `more`, `options`, `ratio`, `lost`, `pins`, `pinui`, `paws`, `tap`, `tidy`, `asks`, `again`, `click`, `cat`, `menu`, `press`, `cold`, `looks` and `words`. `options` needs `area` before it. `real` sends real scrolling and key presses, so whatever starts it needs permission to control the Mac. `looks` draws the settings and the bars in all four languages without showing them; `words` changes the language while windows are open. The release build contains none of this.
+
+Every push also queues the tests on GitHub's Macs with macOS 26 (`.github/workflows/macos.yml`), `real` included. If no machine is free within 15 minutes, GitHub cancels them. The results and screenshots are kept in `refs/ci/0` to `refs/ci/4`:
+
+```bash
+git fetch origin 'refs/ci/*:refs/ci/*'
+```
 
 The pictures in the READMEs come from the test build too. It draws the app's own windows on a drawn desktop without putting anything on screen (`tests/Pictures.swift`), and `docs/tools/pictures.py` (needs Pillow) turns the result into `docs/images`:
 

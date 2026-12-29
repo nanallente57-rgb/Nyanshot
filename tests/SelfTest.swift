@@ -43,7 +43,7 @@ import SwiftUI
         DispatchQueue.main.asyncAfter(deadline: .now() + 90) { say("timeout"); exit(3) }
         Task {
             for x in t.split(separator: ",") {
-                switch x { case "menu": await menu(); case "area": await area(); case "bars": await bars(); case "edit": await edit(); case "scroll": await scroll(); case "auto": await auto(); case "allow": await allow(); case "real": await real(); case "record": await record(); case "misc": await misc(); case "options": await options(); case "ratio": await ratio(); case "click": await click(); case "cat": await cat(); case "cold": await cold(); case "lost": await lost(); case "pins": await pins(); case "pinui": await pinui(); case "paws": await paws(); case "tap": await tap(); case "tidy": await tidy(); case "again": await again(); case "asks": await asks(); case "pictures": await Pictures.all(); case "looks": await looks(); case "words": await wordsOnScreen(); case "more": await more(); case "menu": let win = stage(); await nap(0.4); App.shared.popMenu(NSPoint(x: 560, y: 880)); win.window?.close(); default: say("? \(x)") }
+                switch x { case "press": await presses(); case "area": await area(); case "bars": await bars(); case "edit": await edit(); case "scroll": await scroll(); case "auto": await auto(); case "allow": await allow(); case "real": await real(); case "record": await record(); case "misc": await misc(); case "options": await options(); case "ratio": await ratio(); case "click": await click(); case "cat": await cat(); case "cold": await cold(); case "lost": await lost(); case "pins": await pins(); case "pinui": await pinui(); case "paws": await paws(); case "tap": await tap(); case "tidy": await tidy(); case "again": await again(); case "asks": await asks(); case "pictures": await Pictures.all(); case "looks": await looks(); case "words": await wordsOnScreen(); case "more": await more(); case "menu": let win = stage(); await nap(0.4); App.shared.popMenu(NSPoint(x: 560, y: 880)); win.window?.close(); default: say("? \(x)") }
             }
             say("done"); exit(0)
         }
@@ -61,7 +61,7 @@ import SwiftUI
         if stuck { NSApp.postEvent(ev(right ? .rightMouseUp : .leftMouseUp), atStart: false); await nap(0.3) }
         return (opened, stuck)
     }
-    static func menu() async {
+    static func presses() async {
         await nap(0.5)
         for (n, r) in [("right", true), ("left", false), ("right again", true)] { let x = await press(r); say("\(n) click on the menu bar cat: opened \(x.opened) (want true), stuck \(x.stuck) (want false)") }
     }
