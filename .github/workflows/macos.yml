@@ -3,7 +3,7 @@ name: macOS
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**']
+    paths-ignore: ['**.md', 'docs/**', 'windows/**', 'tests/SelfTest.cs', 'tests/windows.ps1', 'tests/words.py', 'icon/**', '.github/workflows/windows.yml']
   workflow_dispatch:
 permissions:
   contents: write      # 把結果和截圖放到 refs/ci/…（不是分支，頁面上看不到），用 git 就能拿
